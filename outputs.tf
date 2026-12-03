@@ -10,6 +10,14 @@ output "dx_hosted_transit_virtual_interface_accepters_dx_gateway_id" {
   description = "Map of dx_gateway_id values across all dx_hosted_transit_virtual_interface_accepters, keyed the same as var.dx_hosted_transit_virtual_interface_accepters"
   value       = { for k, v in aws_dx_hosted_transit_virtual_interface_accepter.dx_hosted_transit_virtual_interface_accepters : k => v.dx_gateway_id if v.dx_gateway_id != null && length(v.dx_gateway_id) > 0 }
 }
+output "dx_hosted_transit_virtual_interface_accepters_prefix_pool_allocated_count_ipv4" {
+  description = "Map of prefix_pool_allocated_count_ipv4 values across all dx_hosted_transit_virtual_interface_accepters, keyed the same as var.dx_hosted_transit_virtual_interface_accepters"
+  value       = { for k, v in aws_dx_hosted_transit_virtual_interface_accepter.dx_hosted_transit_virtual_interface_accepters : k => v.prefix_pool_allocated_count_ipv4 if v.prefix_pool_allocated_count_ipv4 != null }
+}
+output "dx_hosted_transit_virtual_interface_accepters_prefix_pool_allocated_count_ipv6" {
+  description = "Map of prefix_pool_allocated_count_ipv6 values across all dx_hosted_transit_virtual_interface_accepters, keyed the same as var.dx_hosted_transit_virtual_interface_accepters"
+  value       = { for k, v in aws_dx_hosted_transit_virtual_interface_accepter.dx_hosted_transit_virtual_interface_accepters : k => v.prefix_pool_allocated_count_ipv6 if v.prefix_pool_allocated_count_ipv6 != null }
+}
 output "dx_hosted_transit_virtual_interface_accepters_region" {
   description = "Map of region values across all dx_hosted_transit_virtual_interface_accepters, keyed the same as var.dx_hosted_transit_virtual_interface_accepters"
   value       = { for k, v in aws_dx_hosted_transit_virtual_interface_accepter.dx_hosted_transit_virtual_interface_accepters : k => v.region if v.region != null && length(v.region) > 0 }
